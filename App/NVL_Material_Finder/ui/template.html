@@ -1,0 +1,25 @@
+<html>
+<head>
+<title>Material Finder</title>
+<style>
+body { font-family: Arial, sans-serif; font-size: 14px; }
+ul { list-style-type: none; padding: 0; }
+li { padding: 3px; border-bottom: 1px solid #ccc; }
+button { margin: 8px 5px 0; padding: 8px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+button:hover { background-color: #45a049; }
+</style>
+</head>
+<body>
+<input type="text" id="materialName" value="<%= material.display_name %>" readonly style="font-size: 16px; font-weight: bold; width: 100%;">
+<!-- <button onclick="window.location='skp:refresh'">Refresh</button> -->
+<ul id="usageList">
+<%= used_by.map { |s| "<li>#{s}</li>" }.join %>
+</ul>
+<p>Export Directory: <input type="text" id="exportDir" value="<%= @@export_dir %>" readonly style="width: 300px;"></p>
+<button onclick="window.location='skp:select_dir'">BROWSE</button>
+<button onclick="window.location='skp:export'">EXPORT</button>
+<script>
+setInterval(function() { window.location = 'skp:check_material'; }, 1000);
+</script>
+</body>
+</html>
